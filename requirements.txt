@@ -10,3 +10,4 @@ matplotlib
 thop
 ml-collections
 opencv-python-headless<4.12
+scikit-learn

@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: checkpoint-parts
+          ref: 65d2d247f0adea5c4bba012a9bd654f4bc18279a
           path: parts
       - name: Reassemble and verify all checkpoints
         run: |

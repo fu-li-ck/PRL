@@ -12,7 +12,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'fu-li-ck/PRL'
-PARTS_REF = 'checkpoint-parts'
+PARTS_REF = '65d2d247f0adea5c4bba012a9bd654f4bc18279a'
 PART_SIZE = 512 * 1024
 
 

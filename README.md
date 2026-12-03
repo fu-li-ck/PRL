@@ -2,6 +2,8 @@
 
 Research code and detector weights for **Learning from Controlled Signal Responses for Infrared Small-Target Test-Time Adaptation**. PRL learns which proposals to accept by measuring how a frozen infrared encoder responds to controlled changes in image patches.
 
+[Download the 25 author-trained checkpoints](https://github.com/fu-li-ck/PRL/releases/tag/v1.0)
+
 ## Quick start
 
 Use Python 3.11 and a PyTorch build suitable for your CPU or GPU. Run commands from the root of the checkout.
@@ -64,6 +66,14 @@ python reproduce.py --suite irdst --data /path/to/data --device cuda:0
 
 Use `--suite NAME --list-tasks` to see each task's frame count and first image path relative to `--data`. The compressed manifests in `configs/suites/` specify ordered frames, mask thresholds and weights. Each task is one state lifetime. For a continual task the FIFO persists across the scene switches in that order. The curve output includes the full attained operating points and matched comparisons anchored at the default PRL Pd. A match uses the lowest common attainable Pd at or above the anchor, then minimum FT and Fa at that Pd.
 
+### Independent discriminant direction
+
+Run the response-direction diagnostic on a main task with the following command. The first 96 frames define an offline GT-overlap discriminant. At six later states the script freezes paired and within-frame, within-sampling-group shuffled directions, then scores the following eight frames. The JSON includes alignments, per-candidate scores and future-window AUROC. Only this offline diagnostic uses labels to define the reference direction.
+
+```sh
+python diagnose_geometry.py --task acm_nudt_to_nuaa --data /path/to/datasets --device cuda:0
+```
+
 ## Author weights and training
 
 The repository distributes 25 inference checkpoints. Ten are main-benchmark source models, six are ACM models trained for sky/water holdouts and nine are ACM models trained on small, medium or large targets. The manifest records the SHA-256 of both the distributed tensors and the original training checkpoint. The downloader verifies the assembled file before placing it in `weights/`.
@@ -80,7 +90,7 @@ The exact source train/validation IDs and available source recipes are in `confi
 
 ## Verification
 
-A full CPU run using the distributed ACM tensors and all 213 NUAA-SIRST frames reproduced the archived PRL Pd, Fa and FT. IoU was 60.1492% versus 60.1376% in the archive. nIoU and hIoU also differed by less than 0.017 percentage points. The cause of these small pixel-level differences has not been established. Short real-image tests exercised the six online baseline ports and shared-feature controls. Full reruns of every protocol and GPU retraining of the offline references were outside this release check.
+A full CPU run using the distributed ACM tensors and all 213 NUAA-SIRST frames reproduced the archived PRL Pd, Fa and FT. IoU was 60.1492% versus 60.1376% in the archive. nIoU and hIoU also differed by less than 0.017 percentage points. The cause of these small pixel-level differences has not been established. The same task reproduced the independent diagnostic direction AUROC of 0.998174. Short real-image tests exercised the six online baseline ports and shared-feature controls. Full reruns of every protocol and GPU retraining of the offline references were outside this release check.
 
 ## License
 

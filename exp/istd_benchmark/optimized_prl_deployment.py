@@ -86,8 +86,8 @@ class OptimizedPRLStream:
         source, frame = source[0, 0].numpy(), frame[0, 0].numpy()
         labels, records = image_object_candidates(source, frame)
         ids = np.asarray([r['label'] for r in records], dtype=int)
-        query, positive, background = observations(
-            raw, source, frame, labels, ids, self.frame_index, self.encoder)
+        query, positive, background, self.global_pair_count = observations(
+            raw, source, frame, labels, ids, self.frame_index, self.encoder, return_global_count=True)
         if self.capture_observations:
             self.last_observations = (query, positive, background)
         self.learner.update(positive, background)
