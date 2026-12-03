@@ -1,106 +1,127 @@
 {
   "acm-nudt-large-2027": {
     "asset": "acm-nudt-large-2027.pt",
+    "bytes": 1693820,
     "sha256": "8253e116c54311c8de39a7910d1990a02cfe29533951dd66054ea6b95363b795",
     "training_checkpoint_sha256": "7c7a63446cfb1b895e26cecf899225723bc0feb9fcf45ea4e2381c0ec98dadab"
   },
   "acm-nudt-large-3407": {
     "asset": "acm-nudt-large-3407.pt",
+    "bytes": 1693820,
     "sha256": "71a215aa2c72bb14d91dc4f122245cfd00aeaa7bb3e8fa5c2d846f24442c0c5d",
     "training_checkpoint_sha256": "65c8f21740afa8f938d8bc5667fc0d27d320b9235e8f9cff2d99ef731f12c1e1"
   },
   "acm-nudt-large-42": {
     "asset": "acm-nudt-large-42.pt",
+    "bytes": 1693218,
     "sha256": "6386114dc8e1fc749997db9cc30c9cbedd7ceb45e6515164a7b2cde5b4cf3c18",
     "training_checkpoint_sha256": "02c458478286c50fe43f9361491589085e645468519b1ee9d4badbca71ade52f"
   },
   "acm-nudt-medium-2027": {
     "asset": "acm-nudt-medium-2027.pt",
+    "bytes": 1694121,
     "sha256": "7f2e573298784ec397ca0b8c787f1a0f6e6119da7e85e21b92e13e5f1f7b266e",
     "training_checkpoint_sha256": "66f4b68af616844435963fdaa1d6f71019fea7d325898796d8364762e2dc8335"
   },
   "acm-nudt-medium-3407": {
     "asset": "acm-nudt-medium-3407.pt",
+    "bytes": 1694121,
     "sha256": "86d7b568b286394c3bfc0ca086a86b0ad0040f90a641aca913fd897a6a02a059",
     "training_checkpoint_sha256": "379b5c70e1ec0a28472bf0e89b6f4497541282294f286d6de736b9cc0d88e3fa"
   },
   "acm-nudt-medium-42": {
     "asset": "acm-nudt-medium-42.pt",
+    "bytes": 1693519,
     "sha256": "5c6ea36da8719382e28441c1baac885e18291976a0f5869f8841a638bcc8c0d1",
     "training_checkpoint_sha256": "6ddd8fd2c7577019ab3d2e30b0ba179adcca40b5bdf6c331d4a6085ab8ff5bcf"
   },
   "acm-nudt-small-2027": {
     "asset": "acm-nudt-small-2027.pt",
+    "bytes": 1693820,
     "sha256": "d0c1c1f74314fb3c6a108f45695334a8400e68d64da4e71083d9fa8c6a819b56",
     "training_checkpoint_sha256": "35a88f818273017bf2e58514473b7b2a72ebbd8817b1aff5c059b7c0750d5dc5"
   },
   "acm-nudt-small-3407": {
     "asset": "acm-nudt-small-3407.pt",
+    "bytes": 1693820,
     "sha256": "e595efd0f4cc42126b804bf0e67933594e7130b1fcf25cbde2c61dba8d92cb3a",
     "training_checkpoint_sha256": "df051780ffa16a5529c6fccc208806ec0ae888a228a8ead5ffd830aa763c30bb"
   },
   "acm-nudt-small-42": {
     "asset": "acm-nudt-small-42.pt",
+    "bytes": 1693218,
     "sha256": "b68f591b9f7351c4d4675d419435bc0d658b802f5734059cc1419686dc499c9a",
     "training_checkpoint_sha256": "21e28ef3bba5d24dc7e4e564e003993c2a56d0223932c166a3c323760e1cc653"
   },
   "acm-sirstv2-holdout-sky-42": {
     "asset": "acm-sirstv2-holdout-sky-42.pt",
+    "bytes": 1695991,
     "sha256": "032f321b6ea67edad4e77c51971ec2d78962d105304e990a096729495237bc77",
     "training_checkpoint_sha256": "4292b3067e20e3a5da544ad373234979cbb8b3bb9dd590231b9779f9b37e51dd"
   },
   "acm-sirstv2-holdout-sky-43": {
     "asset": "acm-sirstv2-holdout-sky-43.pt",
+    "bytes": 1695991,
     "sha256": "050f5c3ccba5fd166459e39f081a3a5ebd7ebc28eaf2f9b6907155ecc5d85b22",
     "training_checkpoint_sha256": "965eb0487668045069ff39580cfec2c856030cc2abf3b7e6de94acae40fde87f"
   },
   "acm-sirstv2-holdout-sky-44": {
     "asset": "acm-sirstv2-holdout-sky-44.pt",
+    "bytes": 1695991,
     "sha256": "39a63fe0377e03c188fafd317b0b94f767bd0280b644322b2bcf86f706b923b9",
     "training_checkpoint_sha256": "3af0d80259a7a48db58a7cd8aa2ca0424c06af58761fd08430e4f2cc8f9f1595"
   },
   "acm-sirstv2-holdout-water-42": {
     "asset": "acm-sirstv2-holdout-water-42.pt",
+    "bytes": 1696593,
     "sha256": "c9a17c4b8036abc54479a7c2b88deff13ce5d10e1224ef14f1dcda308b70aa7c",
     "training_checkpoint_sha256": "33107d51f439490d9ea144287c6a4e4fa7d244ce6636811210887a5f1f4d9c96"
   },
   "acm-sirstv2-holdout-water-43": {
     "asset": "acm-sirstv2-holdout-water-43.pt",
+    "bytes": 1696593,
     "sha256": "eb3b35ebc92ca2c4a35710bfaae9158241b0774c0f7f31b616abb2991804e2bb",
     "training_checkpoint_sha256": "d511f9c4be1ab22c72e9e8469f7c8e8cba1bddba6880829a5b927d62f58f32a0"
   },
   "acm-sirstv2-holdout-water-44": {
     "asset": "acm-sirstv2-holdout-water-44.pt",
+    "bytes": 1696593,
     "sha256": "1a795519b8baa99741d90e87cd49d9ea68dbce3f8fa97df087e248192d4a1c03",
     "training_checkpoint_sha256": "8674a91571b1e7d84f9f27d435b891d2eefbed0bfb30c777401102550b3eac50"
   },
   "acm_irstd": {
     "asset": "acm_irstd.pt",
+    "bytes": 1690810,
     "sha256": "6d9fde15ff09103f87ac2679e383682da066c7096515fa26c37e3d33b34aee7a",
     "training_checkpoint_sha256": "6c7359632fb30eed5850de5246c89f4c117b18a15b5b702ada7b3e15b2b4f0e4"
   },
   "acm_nuaa": {
     "asset": "acm_nuaa.pt",
+    "bytes": 1690509,
     "sha256": "11bc17ffe735febec0fbb039d6139bfc1c22ceb2ce3f64237a61d6e80a759617",
     "training_checkpoint_sha256": "81c645c53511b02841782758675c157c8847798b28a0aa629aa7fa796795c827"
   },
   "acm_nudt": {
     "asset": "acm_nudt.pt",
+    "bytes": 1690509,
     "sha256": "70e6bf927ff085f5a245d16f213f8c2eea537e5627e17712656a6f5544bae6b1",
     "training_checkpoint_sha256": "f1de5af5e9746d24f33c7228009bc17dd21625d27378a01bcd774f67de2c5869"
   },
   "dnanet_irstd": {
     "asset": "dnanet_irstd.pt",
+    "bytes": 18998516,
     "sha256": "d8d30ae87957a5f6c68add77b31b39504748a98eb2e128119b25660a20b769e1",
     "training_checkpoint_sha256": "63da13fb82d9c55df53b8fffd6547d19105d19bd680d4bb92adb8c9cca3fef7d"
   },
   "dnanet_nuaa": {
     "asset": "dnanet_nuaa.pt",
+    "bytes": 18997942,
     "sha256": "98b22071d8a11245fde62975ae7a091446146a0e103b263f99890fb2da403cbe",
     "training_checkpoint_sha256": "405fcf015ad2faa3721e9c1e6aa9efac9faa2d1412ade348536d89dfcc816a5a"
   },
   "dnanet_nudt": {
     "asset": "dnanet_nudt.pt",
+    "bytes": 18997942,
     "sha256": "6644df8d5e3566502a8979894538e217b49a83e856132a4f8ec69cb5f0c58aec",
     "training_checkpoint_sha256": "3e1da8dcd3102c8abd12d63678692bcc122a4f61d39788fb4bc965cd8c9c87af"
   },
@@ -121,6 +142,7 @@
   },
   "msh_nuaa": {
     "asset": "msh_nuaa.pt",
+    "bytes": 16393442,
     "sha256": "0c67cde52eeb35b279bd52ac62d9bfd73e2000e4a9f4298afe074530c129eee7",
     "training_checkpoint_sha256": "a17c2d44f9345a66250caf548477b589bf2234605a8d133746df703e9ab19704"
   },
@@ -131,16 +153,19 @@
   },
   "sctrans_irstd": {
     "asset": "sctrans_irstd.pt",
+    "bytes": 45489154,
     "sha256": "87ac129ac25ef555f3250f9070219d1971fbabbfab8e8495efecb8d0fc8d0458",
     "training_checkpoint_sha256": "227bbcd5fdcd0949d27ed2faa5639baacad46860d21ee4d066c68c99f3bd9da4"
   },
   "sctrans_nuaa": {
     "asset": "sctrans_nuaa.pt",
+    "bytes": 45488640,
     "sha256": "bc2ac30325f7ec4fa5d87a45cbf5d8413ca7f89efc1f61c37897135ddeed4acd",
     "training_checkpoint_sha256": "59c5f81f70b02871a79a41a90cbeea007a691fb8a5b68b564db80d320d49db4b"
   },
   "sctrans_nudt": {
     "asset": "sctrans_nudt.pt",
+    "bytes": 45488640,
     "sha256": "328cc2b9b1236b1cadb5a647cfea7c54b4c18f2f8366ece2401b82093f30bbf3",
     "training_checkpoint_sha256": "65f84a5eb95dc8cf53737851368e7c2a740993d1aee751d7af1e4ad95bc09cb3"
   }

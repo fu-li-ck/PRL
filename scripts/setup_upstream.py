@@ -4,6 +4,10 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
+    'SND': ('DZhaoXd/SND','9669d8c985c9364f37599266785545919d55bcb3'),
+    'SFDA-CCRC': ('aoge1993/SFDA-CCRC','d40e88848d2a45b0bf133f119f105259cd64e23b'),
+    'IRSTD-SFDA': ('hong-xu-king/IRSTD-SFDA','3c926fe3ea977c816ea388a8916a5fe1ec09cbe5'),
+    'SFDA-CBMT': ('lloongx/SFDA-CBMT','e28f3f7ac48302e2d41082173f1a9ef1fecacf6e'),
     'BasicIRSTD': ('XinyiYing/BasicIRSTD','95650c3970da070473ae7cbd98d1d610aa69fd5b'),
     'MSHNet': ('ying-fu/MSHNet','46cdfd46802629da51f70124662af7335be74b56'),
     'SCTransNet': ('xdFai/SCTransNet','e0276283794e9a54db334c2105f6e70107312202'),

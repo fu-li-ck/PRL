@@ -1,36 +1,87 @@
 # Paired Response Learning (PRL)
 
-Code and detector weights for **Learning from Controlled Signal Responses for Infrared Small-Target Test-Time Adaptation**. PRL learns an online proposal acceptance rule from the change in frozen infrared features after adding a localized signal to a reference patch.
+Research code and detector weights for **Learning from Controlled Signal Responses for Infrared Small-Target Test-Time Adaptation**. PRL learns which proposals to accept by measuring how a frozen infrared encoder responds to controlled changes in image patches.
 
-## Installation
+## Quick start
 
-Use Python 3.11. Install a PyTorch build suitable for your hardware, then run the following from the repository root.
+Use Python 3.11 and a PyTorch build suitable for your CPU or GPU. Run commands from the root of the checkout.
 
 ```sh
+git clone --single-branch --branch main https://github.com/fu-li-ck/PRL.git
+cd PRL
 python -m pip install -r requirements.txt
 python scripts/setup_upstream.py
-python scripts/download_weights.py
+python scripts/download_weights.py acm_nudt
 ```
 
-Download the official epoch-399 InfMAE checkpoint named `InfMAE.pth` into `weights/`. The evaluation checks the SHA-256 fingerprint before loading. Two MSHNet source models use official weights from the MSHNet checkout. See [InfMAE](https://github.com/liufangcen/InfMAE) and [MSHNet](https://github.com/ying-fu/MSHNet).
-
-## Reproduce the benchmark
-
-Place the original NUAA-SIRST, NUDT-SIRST and IRSTD-1K image and mask directories under a common dataset root. The paths, file hashes and frame order are in `configs/frames.json`. Run a short test or all 24 transfers.
+Download the epoch-399 InfMAE model from the authors, name the file `weights/InfMAE.pth`, and place the original datasets under a common directory. For the example below the input folders are `datasets/NUAA-SIRST/images` and `datasets/NUAA-SIRST/masks`. The runner verifies the encoder and detector SHA-256 before inference. [Official InfMAE checkpoint](https://pan.baidu.com/s/1xofov5UWARRPVHB6586E2w?pwd=Apth)
 
 ```sh
 python reproduce.py --task acm_nudt_to_nuaa --data /path/to/datasets --verify-images --limit 2
-python reproduce.py --data /path/to/datasets --device cuda:0 --output outputs/main24.csv
 ```
 
-The runner processes each stream in order, starts each task with a fresh readout and computes metrics after prediction. Each CSV row records the architecture, source and target via the chain name, method, frame count and six metrics. Average complete task rows equally to recover the paper aggregation. Raw Pd, IoU, nIoU and hIoU are fractions; multiply Fa by one million for the paper units. The frozen comparison values, including other methods, are in `reference/main24.csv`.
+## Reproduce the main comparison
 
-## Weights and source training
+Download all author weights with `python scripts/download_weights.py`. For the two official MSHNet source models, download the original weights and place them at the paths specified for `msh_nudt` and `msh_irstd` in `configs/weights.json`. The KTB experiment uses the PIN-DGA authors' checkpoints, listed in the same manifest. [MSHNet models](https://github.com/ying-fu/MSHNet#results) · [PIN-DGA](https://github.com/jzchenriver/PIN-DGA)
 
-The release contains ten author-trained source detectors for the 24-task comparison, six ACM models for the SIRST-V2 sky/water holdouts and nine ACM models for size transfer. Files contain inference tensors. `configs/weights.json` records the published asset hash and the original training-checkpoint hash. The remaining two main benchmark models come from the upstream MSHNet repository. InfMAE and upstream datasets and models retain their upstream terms.
+```sh
+python reproduce.py --data /path/to/datasets --verify-images --device cuda:0 --output outputs/main24.csv
+python scripts/compare_results.py outputs/main24.csv
+for method in tent sar cotta_acdc_batchstats grata_aaai2025_port sfret_iccv2025_port dga_current_batch
+do
+  python reproduce.py --method "$method" --data /path/to/datasets --device cuda:0
+done
+```
 
-The source-training implementations are in `exp/istd_benchmark/train_acm_n1_v3.py` and `train_source24_completion.py`. After setting up BasicIRSTD, run `python -m exp.istd_benchmark.train_acm_n1_v3 --help` for the validation-based training entry point. Some historical DNA-Net training records are incomplete. The released detector weights and ordered manifests specify the evaluated models and inputs.
+The default run evaluates the source detector, frame BN and PRL for four architectures across six transfers. Each task starts with a fresh adaptation state. Annotations enter metric evaluation after prediction. The CSV reports Pd, IoU, nIoU and hIoU as fractions, Fa as a fraction of pixels and FT as a count per frame. Multiply Fa by one million and average complete task rows equally for the main table. The benchmark frame orders and file hashes are in `configs/frames.json`. The historical per-task results available for comparison are in `reference/main24.csv`.
+
+Three offline references have a separate CUDA training entry point. They use the disjoint unlabeled target training split before evaluating the final model. Run each command for the desired task and method. Use `--prepare-only` to check all required input files on CPU or `--smoke` for a short CUDA run.
+
+```sh
+python reproduce_offline.py --task acm_nudt_to_nuaa --method ccrc --data /path/to/datasets
+python reproduce_offline.py --task acm_nudt_to_nuaa --method snd --data /path/to/datasets
+python reproduce_offline.py --task acm_nudt_to_nuaa --method irstd_sfda --data /path/to/datasets
+```
+
+## Ablations and external streams
+
+```sh
+python reproduce.py --data /path/to/datasets --device cuda:0 --ablations --branches --detector-features --curves outputs/curves --output outputs/ablations.csv
+python reproduce.py --data /path/to/datasets --device cuda:0 --probes --output outputs/probes.csv
+python reproduce.py --suite irdst --list-tasks
+python reproduce.py --suite irdst --data /path/to/data --device cuda:0
+```
+
+| Experiment | Switch or suite |
+| --- | --- |
+| Union coverage, shuffled pairs, covariance terms, mean template, background matched filter and regularized LDA | `--ablations` |
+| Source-only and frame-only proposals, each with independent references and a fresh FIFO | `--branches` |
+| Frozen detector-head features in place of InfMAE | `--detector-features` |
+| Online Gaussian, Airy and finite-disk controlled probes | `--probes` |
+| Exact component-score sweeps and matched-Pd comparisons for shared proposals | `--curves DIRECTORY` |
+| Frame streams and cross-dataset transfer | `--suite irdst`, `sea`, `mwirstd`, `irst640`, `ktb` |
+| Continual scene orders, SIRST-V2 held-out scenes, NUDT target-size and mixed-size transfer | `--suite continual`, `sirstv2`, `size` |
+
+Use `--suite NAME --list-tasks` to see each task's frame count and first image path relative to `--data`. The compressed manifests in `configs/suites/` specify ordered frames, mask thresholds and weights. Each task is one state lifetime. For a continual task the FIFO persists across the scene switches in that order. The curve output includes the full attained operating points and matched comparisons anchored at the default PRL Pd. A match uses the lowest common attainable Pd at or above the anchor, then minimum FT and Fa at that Pd.
+
+## Author weights and training
+
+The repository distributes 25 inference checkpoints. Ten are main-benchmark source models, six are ACM models trained for sky/water holdouts and nine are ACM models trained on small, medium or large targets. The manifest records the SHA-256 of both the distributed tensors and the original training checkpoint. The downloader verifies the assembled file before placing it in `weights/`.
+
+```sh
+python scripts/prepare_source_splits.py
+python -m exp.istd_benchmark.train_acm_n1_v3 --help
+python -m exp.istd_benchmark.train_source24_completion --help
+python train_transfer.py --domain sky --seed 42 --data /path/to/open-sirst-v2
+python train_transfer.py --domain small --seed 42 --data /path/to/NUDT-SIRST
+```
+
+The exact source train/validation IDs and available source recipes are in `configs/training/`. Two historical DNA-Net checkpoints have incomplete training records. Their inference weights are included. For size transfer the paper uses seeds 42, 2027 and 3407. For scene transfer the seeds are 42, 43 and 44.
+
+## Verification
+
+A full CPU run using the distributed ACM tensors and all 213 NUAA-SIRST frames reproduced the archived PRL Pd, Fa and FT. IoU was 60.1492% versus 60.1376% in the archive. nIoU and hIoU also differed by less than 0.017 percentage points. The cause of these small pixel-level differences has not been established. Short real-image tests exercised the six online baseline ports and shared-feature controls. Full reruns of every protocol and GPU retraining of the offline references were outside this release check.
 
 ## License
 
-The MIT license covers the original code and author-trained detector tensors in this release. Upstream implementations, datasets and third-party checkpoints are distributed by their respective authors.
+The MIT license covers the original project code and author-trained weights. Upstream implementations, datasets and third-party checkpoints remain subject to their authors' terms. Obtain the original datasets and third-party weights from their distributors.

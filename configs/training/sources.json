@@ -1,0 +1,160 @@
+{
+  "acm_irstd": {
+    "entry": "exp/istd_benchmark/train_acm_n1_v3.py",
+    "config": {
+      "dataset_name": "IRSTD-1K-SV",
+      "model": "ACM",
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159,
+      "patch_size": 256,
+      "batch_size": 8,
+      "max_epochs": 300,
+      "min_epochs": 80,
+      "eval_interval": 5,
+      "early_stop_patience": 12,
+      "min_delta": 0.0005,
+      "learning_rate": null,
+      "optimizer": "auto",
+      "seed": 42
+    }
+  },
+  "acm_nuaa": {
+    "entry": "exp/istd_benchmark/train_acm_n1_v3.py",
+    "config": {
+      "dataset_name": "NUAA-SIRST-SV-V77",
+      "model": "ACM",
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146,
+      "patch_size": 256,
+      "batch_size": 8,
+      "max_epochs": 300,
+      "min_epochs": 100,
+      "eval_interval": 5,
+      "early_stop_patience": 12,
+      "min_delta": 0.001,
+      "learning_rate": 0.0005,
+      "optimizer": "auto",
+      "seed": 42
+    }
+  },
+  "acm_nudt": {
+    "entry": "exp/istd_benchmark/train_acm_n1_v3.py",
+    "config": {
+      "dataset_name": "NUDT-SIRST-SV-V4",
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961,
+      "patch_size": 256,
+      "batch_size": 8,
+      "max_epochs": 300,
+      "min_epochs": 100,
+      "eval_interval": 5,
+      "early_stop_patience": 12,
+      "min_delta": 0.001,
+      "learning_rate": 0.0005,
+      "seed": 42
+    }
+  },
+  "dnanet_nuaa": {
+    "entry": "exp/istd_benchmark/train_source24_completion.py",
+    "config": {
+      "model": "DNANet",
+      "dataset": "NUAA-SIRST-SV-V77",
+      "normalization": {
+        "mean": 111.13141711461061,
+        "std": 28.690766038233146
+      },
+      "seed": 42,
+      "batch": 2,
+      "patch": 256,
+      "max_epochs": 300,
+      "min_epochs": 80,
+      "eval_interval": 5,
+      "patience": 12,
+      "min_delta": 0.0005,
+      "optimizer": "Adagrad",
+      "lr": 0.005
+    }
+  },
+  "msh_nuaa": {
+    "entry": "exp/istd_benchmark/train_source24_completion.py",
+    "config": {
+      "model": "MSHNet",
+      "dataset": "NUAA-SIRST-SV-V77",
+      "normalization": {
+        "mean": 111.13141711461061,
+        "std": 28.690766038233146
+      },
+      "seed": 42,
+      "batch": 2,
+      "patch": 256,
+      "max_epochs": 300,
+      "min_epochs": 80,
+      "eval_interval": 5,
+      "patience": 12,
+      "min_delta": 0.0005,
+      "optimizer": "Adagrad",
+      "lr": 0.05
+    }
+  },
+  "sctrans_irstd": {
+    "entry": "exp/istd_benchmark/train_source24_completion.py",
+    "config": {
+      "model": "SCTransNet",
+      "dataset": "IRSTD-1K-SV",
+      "normalization": {
+        "mean": 87.79178188443184,
+        "std": 39.98319727443159
+      },
+      "seed": 42,
+      "batch": 2,
+      "patch": 256,
+      "max_epochs": 300,
+      "min_epochs": 80,
+      "eval_interval": 5,
+      "patience": 12,
+      "min_delta": 0.0005,
+      "optimizer": "Adam",
+      "lr": 0.0001
+    }
+  },
+  "sctrans_nuaa": {
+    "entry": "exp/istd_benchmark/train_source24_completion.py",
+    "config": {
+      "model": "SCTransNet",
+      "dataset": "NUAA-SIRST-SV-V77",
+      "normalization": {
+        "mean": 111.13141711461061,
+        "std": 28.690766038233146
+      },
+      "seed": 42,
+      "batch": 2,
+      "patch": 256,
+      "max_epochs": 300,
+      "min_epochs": 80,
+      "eval_interval": 5,
+      "patience": 12,
+      "min_delta": 0.0005,
+      "optimizer": "Adam",
+      "lr": 0.0001
+    }
+  },
+  "sctrans_nudt": {
+    "entry": "exp/istd_benchmark/train_acm_n1_v3.py",
+    "config": {
+      "dataset_name": "NUDT-SIRST-SV-V4",
+      "model": "SCTransNet",
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961,
+      "patch_size": 256,
+      "batch_size": 4,
+      "max_epochs": 300,
+      "min_epochs": 100,
+      "eval_interval": 5,
+      "early_stop_patience": 12,
+      "min_delta": 0.001,
+      "learning_rate": 0.001,
+      "optimizer": "Adam",
+      "seed": 42
+    }
+  }
+}

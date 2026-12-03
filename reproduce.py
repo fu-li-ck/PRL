@@ -4,13 +4,16 @@ import csv
 import gzip
 import hashlib
 import json
-from contextlib import closing
+from contextlib import ExitStack, closing
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 import torch
 
+from exp.istd_benchmark.analysis_controls import BranchControls, OperatingCurves, PatchControls
+from exp.istd_benchmark.prl_component_ablation_20261104 import DetectorEncoder
+from exp.istd_benchmark.check_reference_density_readout import readout
 from exp.model_zoo import build_model, prep_input
 from exp.istd_benchmark.benchmark_controls import ABLATIONS, BASELINES, LearningControls, OnlineBaseline, seed_baseline
 from exp.istd_benchmark.optimized_prl_deployment import OptimizedPRLStream
@@ -55,11 +58,21 @@ def evaluate(key, spec, frames, args, encoder):
         methods = [args.method]
     else:
         handle = OptimizedPRLStream(net.requires_grad_(False), encoder, kind,
-                                    spec['normalization'], capture_observations=args.ablations)
+                                    spec['normalization'], capture_observations=args.ablations or args.probes or args.detector_features)
         methods = ['source', 'bn_adapt', 'paired']
     controls = LearningControls() if args.ablations else None
     accumulators = {name: ThresholdAccumulator.create(.5) for name in methods + (list(ABLATIONS) if controls else [])}
-    with handle as stream:
+    curves = OperatingCurves() if args.curves else None
+    with ExitStack() as stack:
+        stream = stack.enter_context(handle)
+        detector_encoder = None
+        if args.detector_features:
+            control_net, control_kind = build_model(spec['detector'], str(path), args.device)
+            detector_encoder = stack.enter_context(closing(DetectorEncoder(control_net, control_kind, spec['normalization'], args.device)))
+        patches = PatchControls(detector_encoder, args.probes)
+        branches = BranchControls() if args.branches else None
+        for name in [*patches.models, *(branches.models if branches else ())]:
+            accumulators[name] = ThresholdAccumulator.create(.5)
         for index, record in enumerate(frames[:args.limit]):
             raw = load_input(args, record, 'path', 'sha', 'I').astype(np.float32)
             if args.method in BASELINES:
@@ -69,11 +82,23 @@ def evaluate(key, spec, frames, args, encoder):
                 prediction = stream.step(raw)
                 masks = {'source': prediction.source_logits > 0, 'bn_adapt': prediction.frame_logits > 0,
                          'paired': prediction.mask}
+                scores = {'paired': prediction.acceptance_scores}
                 if controls:
-                    masks.update(controls.masks(stream, prediction))
+                    scores.update(controls.scores(stream, prediction))
+                    masks['union'] = prediction.labels > 0
+                if branches:
+                    masks.update(branches.masks(raw, prediction, stream, index))
+                if patches.models:
+                    scores.update(patches.score(raw, prediction, stream, index))
+                for name, values in scores.items():
+                    masks[name] = readout(prediction.labels, prediction.ids, values, prediction.cold, 0.)
             target = load_input(args, record, 'mask', 'mask_sha', 'L') > spec.get('mask_threshold', 0)
+            if curves:
+                curves.update(prediction, scores, target)
             for name, mask in masks.items():
                 accumulators[name].update(mask, target)
+    if curves:
+        curves.write(args.curves/key/'curves.json', metrics(accumulators['paired'].summary())['Pd'])
     return [dict(chain=key, method=name, frames=acc.images, **metrics(acc.summary()))
             for name, acc in accumulators.items()]
 
@@ -89,6 +114,10 @@ def main():
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--method', choices=('prl', *BASELINES), default='prl')
     parser.add_argument('--ablations', action='store_true', help='Evaluate shared-feature controls alongside PRL')
+    parser.add_argument('--curves', type=Path, help='Save exact component-score curves and matched-Pd controls by task')
+    parser.add_argument('--branches', action='store_true', help='Run each BN branch with independent reference pairs and state')
+    parser.add_argument('--probes', action='store_true', help='Compare Gaussian, Airy and finite-disk online probes')
+    parser.add_argument('--detector-features', action='store_true', help='Fit PRL using frozen detector-head patch features')
     parser.add_argument('--limit', type=int, help='First N frames per task, for smoke tests')
     parser.add_argument('--output', type=Path, help='CSV destination, defaults to outputs/SUITE-METHOD.csv')
     parser.add_argument('--verify-images', action='store_true')
@@ -107,8 +136,8 @@ def main():
         parser.error('Unknown task: ' + args.task)
     if args.limit is not None and args.limit < 1:
         parser.error('--limit must be positive')
-    if args.ablations and args.method != 'prl':
-        parser.error('--ablations requires --method prl')
+    if any((args.ablations, args.curves, args.probes, args.branches, args.detector_features)) and args.method != 'prl':
+        parser.error('PRL controls require --method prl')
     torch.set_num_threads(1)
     encoder = None
     if args.method == 'prl':

@@ -35,13 +35,12 @@ class LearningControls:
         self.response_only = PairedResponseEvidence(background_weight=0)
         self.classical = ClassicalSuite()
 
-    def masks(self, stream, prediction):
+    def scores(self, stream, prediction):
         query, positive, background = stream.last_observations
         for learner in (self.shuffled, self.response_only, self.classical):
             learner.update(positive, background)
-        output = {'union': prediction.labels > 0}
         if prediction.cold or not len(query):
-            return {name: output['union'] for name in ABLATIONS}
+            return {name: np.zeros(len(query)) for name in ABLATIONS if name != 'union'}
         scores = {name: value for name, value in self.classical.score(query).items()
                   if name in ('mean_template', 'amf_b1', 'lda')}
         scores['shuffled'] = self.shuffled.score(query)
@@ -53,9 +52,7 @@ class LearningControls:
         candidates = learner.encoder.features(query) / learner.whitening - center - .5 * mean
         for name, beta in [('background_only', 2.), ('mean_only', 0.)]:
             scores[name] = candidates @ direction(mean, references-center, None, beta, learner.ridge)
-        for name, values in scores.items():
-            output[name] = readout(prediction.labels, prediction.ids, values, False, 0.)
-        return output
+        return scores
 
 
 def seed_baseline(target):

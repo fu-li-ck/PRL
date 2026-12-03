@@ -9,3 +9,4 @@ timm==1.0.26
 matplotlib
 thop
 ml-collections
+opencv-python-headless<4.12
