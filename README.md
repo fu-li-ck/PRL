@@ -90,7 +90,7 @@ The exact source train/validation IDs and available source recipes are in `confi
 
 ## Verification
 
-A full CPU run using the distributed ACM tensors and all 213 NUAA-SIRST frames reproduced the archived PRL Pd, Fa and FT. IoU was 60.1492% versus 60.1376% in the archive. nIoU and hIoU also differed by less than 0.017 percentage points. The cause of these small pixel-level differences has not been established. The same task reproduced the independent diagnostic direction AUROC of 0.998174. Short real-image tests exercised the six online baseline ports and shared-feature controls. Full reruns of every protocol and GPU retraining of the offline references were outside this release check.
+A full CPU run using the distributed ACM tensors and all 213 NUAA-SIRST frames reproduced the archived PRL Pd, Fa and FT. IoU was 60.1492% versus 60.1376% in the archive. nIoU and hIoU also differed by less than 0.017 percentage points. The cause of these small pixel-level differences has not been established. The same task reproduced the independent diagnostic direction AUROC of 0.998174. One-frame smoke tests passed for all 24 main tasks and for one task in each of the eight external suites. The six online baseline ports and shared-feature controls also ran on real images. A separate test downloaded the ACM weight through the public endpoint and ran inference with image and mask hash verification. Full reruns of every protocol and GPU retraining of the offline references were outside this release check.
 
 ## License
 
