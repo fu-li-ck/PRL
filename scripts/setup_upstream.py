@@ -7,6 +7,7 @@ SOURCES = {
     'BasicIRSTD': ('XinyiYing/BasicIRSTD','95650c3970da070473ae7cbd98d1d610aa69fd5b'),
     'MSHNet': ('ying-fu/MSHNet','46cdfd46802629da51f70124662af7335be74b56'),
     'SCTransNet': ('xdFai/SCTransNet','e0276283794e9a54db334c2105f6e70107312202'),
+    'PIN-DGA': ('jzchenriver/PIN-DGA','19ee94767d1ee2576b72fea5ccead1596893762b'),
     'InfMAE': ('liufangcen/InfMAE','e3b2103f8ac59ea8c8cf69b75ecc8b7e3e14d3bb'),
 }
 def main():

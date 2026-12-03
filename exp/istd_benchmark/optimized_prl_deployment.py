@@ -42,7 +42,7 @@ class OptimizedPRLStream:
 
     def __init__(self, detector, encoder, kind, normalization, *,
                  channels_last=False, audit_device="model", bn_strategy="batch", memory=128,
-                 ridge=30., background_weight=2., readout_fraction=.5):
+                 ridge=30., background_weight=2., readout_fraction=.5, capture_observations=False):
         for network in (detector, encoder):
             if any(m.training for m in network.modules()):
                 raise ValueError("Networks must be in evaluation mode")
@@ -62,6 +62,8 @@ class OptimizedPRLStream:
         self.learner = PairedResponseEvidence(
             memory=memory, ridge=ridge, background_weight=background_weight,
             readout_fraction=readout_fraction)
+        self.capture_observations = capture_observations
+        self.last_observations = None
         self.frame_index = 0
         self.closed = False
 
@@ -86,6 +88,8 @@ class OptimizedPRLStream:
         ids = np.asarray([r['label'] for r in records], dtype=int)
         query, positive, background = observations(
             raw, source, frame, labels, ids, self.frame_index, self.encoder)
+        if self.capture_observations:
+            self.last_observations = (query, positive, background)
         self.learner.update(positive, background)
         scores = self.learner.score(query)
         cold = self.learner.updates == 0

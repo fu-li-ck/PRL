@@ -104,6 +104,16 @@
     "sha256": "6644df8d5e3566502a8979894538e217b49a83e856132a4f8ec69cb5f0c58aec",
     "training_checkpoint_sha256": "3e1da8dcd3102c8abd12d63678692bcc122a4f61d39788fb4bc965cd8c9c87af"
   },
+  "ktb_irst640": {
+    "path": "third_party/PIN-DGA/result/PIN-DGA/IRST640/best_model/best.pth",
+    "sha256": "fc7a5675e384f278d00a1852a56a9ebf0cfc70c96e8dc8db8b7931217059da92",
+    "upstream": "PIN-DGA"
+  },
+  "ktb_irstd-1k": {
+    "path": "third_party/PIN-DGA/result/PIN-DGA/IRSTD-1k/best_model/best.pth",
+    "sha256": "3488e318cfd1fb5eef49f6aabe8e02097aceb0608129524fd11def112c88c578",
+    "upstream": "PIN-DGA"
+  },
   "msh_irstd": {
     "path": "third_party/MSHNet/weights/MSHNet_IRSTD1k.pth.tar",
     "sha256": "ae3343ad9a2040b75847a72d3471eb8fefe6dd156c6515b48f2e004bbacd7c59",
