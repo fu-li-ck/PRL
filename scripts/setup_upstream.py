@@ -1,0 +1,28 @@
+"""Fetch the upstream architecture implementations used in the experiments."""
+from pathlib import Path
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = {
+    'BasicIRSTD': ('XinyiYing/BasicIRSTD','95650c3970da070473ae7cbd98d1d610aa69fd5b'),
+    'MSHNet': ('ying-fu/MSHNet','46cdfd46802629da51f70124662af7335be74b56'),
+    'SCTransNet': ('xdFai/SCTransNet','e0276283794e9a54db334c2105f6e70107312202'),
+    'InfMAE': ('liufangcen/InfMAE','e3b2103f8ac59ea8c8cf69b75ecc8b7e3e14d3bb'),
+}
+def main():
+    for name,(repo,commit) in SOURCES.items():
+        path=ROOT/'third_party'/name
+        if not path.exists():
+            path.parent.mkdir(exist_ok=True)
+            subprocess.run(['git','clone','https://github.com/'+repo+'.git',str(path)],check=True)
+            subprocess.run(['git','-C',str(path),'checkout','--detach',commit],check=True)
+        actual=subprocess.check_output(['git','-C',str(path),'rev-parse','HEAD'],text=True).strip()
+        if actual!=commit:
+            raise RuntimeError(f'{name} requires {commit}, found {actual}')
+    net=ROOT/'third_party/BasicIRSTD/net.py'
+    lines=net.read_bytes().splitlines(keepends=True)
+    changed=[l for l in lines if l.strip()!=b'from skimage.feature.tests.test_orb import img']
+    if changed!=lines:
+        net.write_bytes(b''.join(changed))
+if __name__=='__main__':
+    main()

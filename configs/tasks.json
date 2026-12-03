@@ -1,0 +1,218 @@
+{
+  "acm_irstd_to_nuaa": {
+    "detector": "ACM",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nuaa",
+    "weights": "acm_irstd"
+  },
+  "acm_irstd_to_nudt": {
+    "detector": "ACM",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nudt",
+    "weights": "acm_irstd"
+  },
+  "acm_nuaa_to_irstd": {
+    "detector": "ACM",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "irstd",
+    "weights": "acm_nuaa"
+  },
+  "acm_nuaa_to_nudt": {
+    "detector": "ACM",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "nudt",
+    "weights": "acm_nuaa"
+  },
+  "acm_nudt_to_irstd": {
+    "detector": "ACM",
+    "normalization": {
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961
+    },
+    "target": "irstd",
+    "weights": "acm_nudt"
+  },
+  "acm_nudt_to_nuaa": {
+    "detector": "ACM",
+    "normalization": {
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961
+    },
+    "target": "nuaa",
+    "weights": "acm_nudt"
+  },
+  "dnanet_irstd_to_nuaa": {
+    "detector": "DNANet",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nuaa",
+    "weights": "dnanet_irstd"
+  },
+  "dnanet_irstd_to_nudt": {
+    "detector": "DNANet",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nudt",
+    "weights": "dnanet_irstd"
+  },
+  "dnanet_nuaa_to_irstd": {
+    "detector": "DNANet",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "irstd",
+    "weights": "dnanet_nuaa"
+  },
+  "dnanet_nuaa_to_nudt": {
+    "detector": "DNANet",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "nudt",
+    "weights": "dnanet_nuaa"
+  },
+  "dnanet_nudt_to_irstd": {
+    "detector": "DNANet",
+    "normalization": {
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961
+    },
+    "target": "irstd",
+    "weights": "dnanet_nudt"
+  },
+  "dnanet_nudt_to_nuaa": {
+    "detector": "DNANet",
+    "normalization": {
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961
+    },
+    "target": "nuaa",
+    "weights": "dnanet_nudt"
+  },
+  "msh_irstd_to_nuaa": {
+    "detector": "MSHNet",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nuaa",
+    "weights": "msh_irstd"
+  },
+  "msh_irstd_to_nudt": {
+    "detector": "MSHNet",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nudt",
+    "weights": "msh_irstd"
+  },
+  "msh_nuaa_to_irstd": {
+    "detector": "MSHNet",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "irstd",
+    "weights": "msh_nuaa"
+  },
+  "msh_nuaa_to_nudt": {
+    "detector": "MSHNet",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "nudt",
+    "weights": "msh_nuaa"
+  },
+  "msh_nudt_to_irstd": {
+    "detector": "MSHNet",
+    "normalization": {
+      "mean": 107.80905151367188,
+      "std": 33.02274703979492
+    },
+    "target": "irstd",
+    "weights": "msh_nudt"
+  },
+  "msh_nudt_to_nuaa": {
+    "detector": "MSHNet",
+    "normalization": {
+      "mean": 107.80905151367188,
+      "std": 33.02274703979492
+    },
+    "target": "nuaa",
+    "weights": "msh_nudt"
+  },
+  "sctrans_irstd_to_nuaa": {
+    "detector": "SCTransNet",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nuaa",
+    "weights": "sctrans_irstd"
+  },
+  "sctrans_irstd_to_nudt": {
+    "detector": "SCTransNet",
+    "normalization": {
+      "mean": 87.79178188443184,
+      "std": 39.98319727443159
+    },
+    "target": "nudt",
+    "weights": "sctrans_irstd"
+  },
+  "sctrans_nuaa_to_irstd": {
+    "detector": "SCTransNet",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "irstd",
+    "weights": "sctrans_nuaa"
+  },
+  "sctrans_nuaa_to_nudt": {
+    "detector": "SCTransNet",
+    "normalization": {
+      "mean": 111.13141711461061,
+      "std": 28.690766038233146
+    },
+    "target": "nudt",
+    "weights": "sctrans_nuaa"
+  },
+  "sctrans_nudt_to_irstd": {
+    "detector": "SCTransNet",
+    "normalization": {
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961
+    },
+    "target": "irstd",
+    "weights": "sctrans_nudt"
+  },
+  "sctrans_nudt_to_nuaa": {
+    "detector": "SCTransNet",
+    "normalization": {
+      "mean": 108.31741922747128,
+      "std": 32.9773931225961
+    },
+    "target": "nuaa",
+    "weights": "sctrans_nudt"
+  }
+}

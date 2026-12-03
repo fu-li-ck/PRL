@@ -1,0 +1,3 @@
+from __future__ import annotations
+
+from thermaltta.components.image_object_candidates import image_object_candidates

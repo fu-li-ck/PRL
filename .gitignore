@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+/third_party
+/weights
+/outputs/
+/results/
