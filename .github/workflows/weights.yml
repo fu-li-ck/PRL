@@ -1,0 +1,38 @@
+name: Publish verified detector weights
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: checkpoint-parts
+          path: parts
+      - name: Reassemble and verify all checkpoints
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, shutil
+          from pathlib import Path
+          out = Path('verified')
+          out.mkdir()
+          for row in json.loads(Path('configs/weights.json').read_text()).values():
+              if 'asset' not in row:
+                  continue
+              path = out / row['asset']
+              with path.open('wb') as dest:
+                  for part in sorted((Path('parts') / path.name).iterdir()):
+                      with part.open('rb') as src:
+                          shutil.copyfileobj(src, dest)
+              assert path.stat().st_size == row['bytes']
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == row['sha256']
+          PY
+      - name: Publish checkpoints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0 >/dev/null || gh release create v1.0 --target "$GITHUB_SHA" --draft --title "PRL code and detector weights" --notes "Author-trained detector weights. SHA-256 values, splits and evaluation commands are on the main branch."
+          gh release upload v1.0 verified/*.pt --clobber
+          gh release edit v1.0 --draft=false
